@@ -12,10 +12,11 @@ endif()
 project ("Advent_Of_Code")
 
 # Add source to this project's executable.
-add_executable (Advent_Of_Code "Advent_Of_Code.cpp" "Advent_Of_Code.h")
+add_executable (Day1 "2026/Day1/day1.cpp" "2026/utils/utils.h")
 
 if (CMAKE_VERSION VERSION_GREATER 3.12)
-	set_property(TARGET Advent_Of_Code PROPERTY CXX_STANDARD 20)
+	set_property(TARGET Day1 PROPERTY CXX_STANDARD 20)
 endif()
+target_compile_definitions(Day1 PRIVATE INPUT_DIR="${CMAKE_SOURCE_DIR}/2026/Day1")
 
 # TODO: Add tests and install targets if needed.
