@@ -11,14 +11,20 @@ endif()
 
 project ("Advent_Of_Code")
 
-# Add source to this project's executable.
-add_executable (Day1 "2026/Day1/day1.cpp" "2026/utils/utils.h" "2026/Day2/day2.cpp")
-add_executable (Day2 "2026/Day2/day2.cpp" "2026/utils/utils.h")
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-if (CMAKE_VERSION VERSION_GREATER 3.12)
-	set_property(TARGET Day1 PROPERTY CXX_STANDARD 20)
-endif()
-target_compile_definitions(Day1 PRIVATE INPUT_DIR="${CMAKE_SOURCE_DIR}/2026/Day1")
-target_compile_definitions(Day2 PRIVATE INPUT_DIR="${CMAKE_SOURCE_DIR}/2026/Day2")
+function(add_day YEAR DAY)
+	set(TARGET_NAME Day${DAY})
+	set(DAY_DIR "${CMAKE_SOURCE_DIR}/${YEAR}/Day${DAY}")
+
+	add_executable (${TARGET_NAME} "${DAY_DIR}/day${DAY}.cpp" "${CMAKE_SOURCE_DIR}/${YEAR}/utils/utils.h")
+	target_include_directories(${TARGET_NAME} PRIVATE "${CMAKE_SOURCE_DIR}/${YEAR}/utils")
+	target_compile_definitions(${TARGET_NAME} PRIVATE INPUT_DIR="${DAY_DIR}")
+endfunction()
+
+add_day(2026 1)
+add_day(2026 2)
+add_day(2026 3)
 
 # TODO: Add tests and install targets if needed.
