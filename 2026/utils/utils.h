@@ -7,7 +7,7 @@
 int S32_MAX = 2147483647;
 
 
-std::string loadData(std::string path, char delimiter = ',')
+std::string loadData(const std::string& path, char delimiter = ',')
 {
 	std::ifstream inf{ path };
 	if (!inf)
@@ -18,11 +18,15 @@ std::string loadData(std::string path, char delimiter = ',')
 	std::string strInput{};
 	std::string temp{};
 	while (std::getline(inf, temp))
-		strInput += temp + delimiter;
+	{
+		strInput += temp;
+		if (delimiter != '\0')
+			strInput += delimiter;
+	}
 	return strInput;
 }
 
-std::vector<std::string> split(std::string s, const std::string& delimiter)
+std::vector<std::string> split(std::string& s, const std::string& delimiter)
 {
 	std::vector<std::string> tokens;
 	size_t pos{ 0 };
